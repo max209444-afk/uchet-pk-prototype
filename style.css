@@ -1,7 +1,7 @@
 @font-face{font-family:Inter;font-weight:400;src:url(Inter_400Regular.ttf)}
 @font-face{font-family:Inter;font-weight:700;src:url(Inter_700Bold.ttf)}
 body{margin:0;background:#e6e9ef;color:#1c2431;overflow:hidden;font-family:Inter,Arial,sans-serif}
-div{position:absolute;box-sizing:border-box;user-select:none}#stage{top:50%;left:50%;margin:-450px 0 0 -720px;width:1440px;height:900px}
+main{display:block}div,#stage{position:absolute;box-sizing:border-box;user-select:none}#stage{top:50%;left:50%;margin:-450px 0 0 -720px;width:1440px;height:900px;transform-origin:center}
 [data-a]{cursor:pointer}[data-a]:hover::after{content:'';position:absolute;inset:0;background:#1f35470a;pointer-events:none;border-radius:inherit}
 input,select,textarea{font:14px/21px Inter;position:absolute;padding:0;outline:none;border:none;background:transparent;appearance:none;resize:none}select{cursor:pointer}input::placeholder,textarea::placeholder{color:#6D7789}
 [data-a]:focus-visible,[data-a]:has(>input:focus,>select:focus,>textarea:focus){outline:2px solid #E95027;outline-offset:1px}

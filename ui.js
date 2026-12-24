@@ -1,4 +1,6 @@
 const ink='#1C2431',sub='#596578',mut='#6D7789',line='#E2E6EB',edge='#D6DBE2',brand='#D74720',accent='#E95027',pale='#FFF0E9',white='#FFFFFF',paper='#F6F7F9';
+// Technician profile name: single source of truth (sidebar profile + maintenance form prefill)
+const TECH_NAME='А. Кузнецов';
 const icons={
 pc:'M4 4h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M12 18v3m-4 0h8',
 logo:'M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2M12 17v4m-5 0h10M8 10l3 3 5-6',
@@ -78,7 +80,7 @@ function nav(root){
  });
  let art=group(p,'Illustration / Университет',0,618,218,184);art.svg=campus();art.component='Brand / Campus';
  rule(p,18,815,182);let av=group(p,'Avatar',20,837,38,38,'#EDEFF3',19);
- txt(av,'Initials','АК',0,19,38,14,sub,true,'center');txt(p,'Full name','А. Кузнецов',69,847,143,14,ink,true);txt(p,'Role','Администратор',69,867,143,13,sub);
+ txt(av,'Initials','АК',0,19,38,14,sub,true,'center');txt(p,'Full name',TECH_NAME,69,847,143,14,ink,true);txt(p,'Role','Администратор',69,867,143,13,sub);
 }
 function filterbar(root,s){
  let p=group(root,'Filters',248,101,1162,42);
@@ -178,7 +180,7 @@ function panel(root,s){
  if(!r.history.length)txt(body,'Empty','Записей пока нет.',0,68,580,15,sub);
  let hstart=(s.histPage||0)*4;
  if(r.history.length>4){control(body,'histPrev','Назад',370,582,95,'','',32);control(body,'histNext','Далее',473,582,105,'','',32)}
- r.history.slice(hstart,hstart+4).forEach(([d,kind,desc,author='А. Кузнецов'],i)=>{
+ r.history.slice(hstart,hstart+4).forEach(([d,kind,desc,author=TECH_NAME],i)=>{
  let o=group(body,'Entry / '+d,0,55+i*132,594,132);
  if(i+1<Math.min(4,r.history.length-hstart))group(o,'Line',18,36,1,98,line);
  let a=group(o,'Type',0,0,36,36,i?paper:pale,18);ic(a,'wrench',9,18,18,i?sub:brand);
@@ -201,7 +203,7 @@ const hardwareNames=['Процессор','Оперативная память',
 const works=['Профилактика','Диагностика','Ремонт','Обновление ПО'];
 function startForm(s,mode){
  s.form=mode;s.errors={};s.menu='';let r=get(s);
- s.draft=mode==='new'?{model:'',inv:'',room:'',status:statuses[0],issue:'',hw:['','','','','']}:mode==='service'?{date:today,kind:works[0],desc:'',author:'',issue:r.issue,status:statuses[0]}:Object.assign({},r,{status:statuses[r.status],hw:r.hw.slice()})
+ s.draft=mode==='new'?{model:'',inv:'',room:'',status:statuses[0],issue:'',hw:['','','','','']}:mode==='service'?{date:today,kind:works[0],desc:'',author:TECH_NAME,issue:r.issue,status:statuses[0]}:Object.assign({},r,{status:statuses[r.status],hw:r.hw.slice()})
 }
 function field(p,s,key,label,x,y,w,ph,options,ht=40){
  let d=s.draft, value=key.startsWith('hw')?d.hw[+key[2]]:d[key],err=s.errors[key];
