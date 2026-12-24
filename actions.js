@@ -25,7 +25,7 @@ function save(s){
  r.date=r.history[0][0];s.msg='Обслуживание добавлено · '+r.inv
  }else{
  if(s.form==='new'){
- r={id:Math.max(36,...s.db.map(v=>v.id))+1,history:[],date:''};s.db.unshift(r);s.id=r.id;s.room=s.status=s.q=s.date='';s.page=0;s.msg='Компьютер добавлен · '+d.inv.trim()
+ r={id:Math.max(36,...s.db.map(v=>v.id))+1,history:[],date:''};s.db.unshift(r);s.id=r.id;s.room=s.status=s.q=s.date='';s.onlyIssues=false;s.page=0;s.msg='Компьютер добавлен · '+d.inv.trim()
  }else s.msg='Изменения сохранены · '+d.inv.trim();
  Object.assign(r,{inv:d.inv.trim(),model:d.model.trim(),room:d.room,status:k,issue:d.issue.trim(),hw:d.hw.slice()})
  }
