@@ -33,3 +33,14 @@ fail=false;press('save');assert(query("loadRegistry().db[0].status===2"));
 press('issues');assert(query('filtered(s).every(r=>r.issue)'));
 press('row:1');press('back');press('delete');assert(query('!loadRegistry().db.some(r=>r.id===1)'));
 console.log('Storage: reload, author, failed writes, retry and deletion passed');
+// История: запись задним числом не сдвигает максимальную дату и не портит старые записи
+query('s=init();paint()');
+const histId=query('s.db.find(r=>r.status===0&&r.history.length>=3).id');query('s.id='+histId);
+const histMax=query('get(s).date');
+press('service');fill('desc','Замена термопасты');fill('author','К. Иванова');fill('date','15.08.2026');press('save');
+const re=vm.runInContext("loadRegistry().db.find(r=>r.id==="+histId+")",context);
+assert(re.date===histMax,'максимальная дата должна остаться прежней');
+assert(re.history[0][0]===histMax&&re.history[0][3]===undefined,'старая запись сохранена первой');
+assert(re.history.some(h=>h[0]==='15.08.2026'&&h[3]==='К. Иванова'),'задним числом добавлена с исполнителем');
+assert(re.history.length===4,'все прежние записи на месте');
+console.log('History: backdated entry keeps max date, order and old authors');
